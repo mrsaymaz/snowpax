@@ -118,10 +118,30 @@ function startScreen() {
   const go = async () => {
     unlockAudio(); save.team = team; save.kit = kit; save.pace = pace; save.unitId = unitId; if (save.look?.gender !== gender) save.look = { gender }; writeSave(save);
     $('#start').hidden = true; hero?.dispose(); hero = null;
-    try { await startGame(team, kit, pace); } catch (err) { $('#loading').hidden = false; $('#loading').textContent = 'Sorry, the game could not start: ' + err.message; throw err; }
+    try { await startGame(team, kit, pace); } catch (err) { showStartError(err); throw err; }
   };
   refresh();
   if (params.has('autostart')) { team = params.get('team') || team || 'hufflepuff'; kit = params.get('kit') || kit; pace = params.get('pace') || pace; gender = params.get('who') || gender; refresh(); $('#play').click(); }
+}
+
+// A start-up failure, told in words a student understands, with a way back to the start screen.
+// No 3D graphics (WebGL) is the usual cause on an old phone, or a browser with graphics acceleration turned off.
+function showStartError(err) {
+  const msg = String(err?.message || err || '');
+  const no3d = /webgl|context/i.test(msg);
+  const box = $('#loading'); box.hidden = false;
+  const card = box.querySelector('.card') || box;
+  card.textContent = '';
+  const h = document.createElement('b'); h.style.cssText = 'display:block;font-size:20px;margin-bottom:6px';
+  h.textContent = no3d ? 'This device can\'t show the 3D snow' : 'Oops, the game could not start';
+  const p = document.createElement('p'); p.style.margin = '0 0 12px';
+  p.textContent = no3d
+    ? 'SnowPax needs 3D graphics. Try opening it in Safari or Chrome, update your phone, or play on another device.'
+    : 'Please try again. If it keeps happening, close the tab and open the game again.';
+  const back = document.createElement('button'); back.type = 'button'; back.className = 'play-btn'; back.textContent = 'Back to the start';
+  back.onclick = () => location.reload();
+  card.append(h, p, back);
+  if (!no3d && msg) { const d = document.createElement('small'); d.style.cssText = 'display:block;margin-top:10px;opacity:.6'; d.textContent = msg; card.append(d); }
 }
 
 // ---------- the game ----------
