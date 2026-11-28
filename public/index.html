@@ -99,7 +99,25 @@
   </div>
 </section>
 
-<div id="rotate" class="screen"><div class="card"><div class="phone">📱</div><p>Turn your phone sideways to play.</p></div></div>
+<!-- On a phone browser: add SnowPax to the Home Screen first (full screen, sideways, no browser bars). src/game/install.js -->
+<section id="install" class="screen install" hidden lang="en">
+  <button type="button" id="in-lang" class="in-lang" aria-label="Türkçe / English"><b data-lang="tr">Türkçe</b><b data-lang="en">English</b></button>
+  <header class="in-brand"><img src="img/logo.webp" alt="SnowPax by Mr. Saymaz" width="1400" height="454" draggable="false"><p class="in-lead" data-t="lead"></p></header>
+  <div class="card in-card">
+    <h2 data-t="title"></h2>
+    <ol id="in-steps"></ol>
+    <div class="in-actions">
+      <button type="button" id="install-btn" class="play-btn" hidden data-t="installBtn"></button>
+      <button type="button" id="chrome-btn" class="play-btn" hidden data-t="chromeBtn"></button>
+      <button type="button" id="copy-btn" class="menu-btn" hidden data-t="copyBtn"></button>
+      <p id="in-copied" class="note" hidden></p>
+      <button type="button" id="fullscreen-btn" class="menu-btn" hidden data-t="fullscreenBtn"></button>
+    </div>
+    <p class="note" data-t="note"></p>
+  </div>
+</section>
+<!-- Phones held upright: SnowPax is played sideways. -->
+<div id="rotate" class="screen"><div class="card"><div class="phone" aria-hidden="true">📱</div><p>Turn your phone sideways to play.</p><p lang="tr" class="tr">Oynamak için telefonunuzu yan çevirin.</p></div></div>
 <script>/* Older phones (iOS 15.0-15.3, Chrome 85-91): add .at(), findLast() and Object.hasOwn() when missing. */(function(){function d(o,k,v){if(o&&!o[k])Object.defineProperty(o,k,{value:v,writable:true,configurable:true});}function at(n){n=Math.trunc(n)||0;if(n<0)n+=this.length;return n<0||n>=this.length?undefined:this[n];}function fl(f,t){for(var i=this.length-1;i>=0;i--)if(f.call(t,this[i],i,this))return this[i];}function fli(f,t){for(var i=this.length-1;i>=0;i--)if(f.call(t,this[i],i,this))return i;return -1;}var P=[Array.prototype];try{P.push(Object.getPrototypeOf(Int8Array.prototype));}catch(e){}P.forEach(function(p){d(p,"at",at);d(p,"findLast",fl);d(p,"findLastIndex",fli);});d(String.prototype,"at",at);d(Object,"hasOwn",function(o,k){return Object.prototype.hasOwnProperty.call(o,k);});})();</script>
 <script src="config.js"></script>
 <script type="module" src="game.js"></script>

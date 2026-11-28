@@ -46,6 +46,7 @@ import { ImpactFx } from './render/impact.js';
 import { createLeague, leagueApi, gradeOfUnit } from '../league.mjs';
 import { leaguePanel, showTeamUlti } from './leagueui.js';
 import { openPicker, needsStudent, savedStudent, studentPillMarkup, studentPillLabel } from './picker.js';
+import { installGate, sideways } from './install.js';
 
 const $ = s => document.querySelector(s);
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -793,8 +794,12 @@ async function startGame(myTeam, kit, pace) {
     }
   }
   const screenOf = c => { const v = new Vector3(c.x, groundH(c.x, c.z) + (c.role === 'minion' ? 0.7 : 0.75), c.z).project(camera); return { x: (v.x + 1) / 2 * innerWidth, y: (1 - v.y) / 2 * innerHeight }; };
-  globalThis.__snowpax = { match, sim, player, quality, renderer, world, life, flow, stages, scene, snowmen, screenOf, worldTasks, intro: () => intro, measureTrack };
+  globalThis.__snowpax = { match, sim, player, quality, renderer, world, life, flow, stages, scene, snowmen, screenOf, worldTasks, intro: () => intro, measureTrack, pause: () => pause(true) };
   if (stages) stages.showMap();
 }
 
+// Phones: played sideways, and from the Home Screen. In a phone browser the home-screen guide
+// covers the start screen first (or, on Android, plays full screen without adding).
+sideways();
+installGate();
 startScreen();

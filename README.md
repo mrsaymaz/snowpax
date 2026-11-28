@@ -2,7 +2,7 @@
 
 SnowPax is a free English-practice snowball game by Mr. Saymaz for Grades 5–8 (CEFR A1–A2+). Static web game, deployed on Vercel. No ads, no accounts, no data collection.
 
-**Version 0.4.1.** Three arenas (Kasımpaşa, The Golden Horn, Downtown), each a stage: a sled ride in, an outpost taken with English and snowball fights, a Final Showdown. Stages won with good English add **Ulti points** to the student's team in Mr. Saymaz's English League (see `docs/ENGLISH-LEAGUE.md`).
+**Version 0.5.0.** Three arenas (Kasımpaşa, The Golden Horn, Downtown), each a stage: a sled ride in, an outpost taken with English and snowball fights, a Final Showdown. Stages won with good English add **Ulti points** to the student's team in Mr. Saymaz's English League (see `docs/ENGLISH-LEAGUE.md`).
 
 ## Commands
 
@@ -45,6 +45,7 @@ Ulti points are not spent in the game: they live only in the English League. A s
 
 ## Release notes
 
+- **0.5.0**: phones play sideways, from the Home Screen (as in Genom). In a phone browser, a guide in English or Turkish shows how to add SnowPax to the Home Screen (`src/game/install.js`); opened from there it runs full screen and sideways with no browser bars. Android can also play full screen without adding, and gets Chrome's own Add button when Chrome offers one. Inside another app's browser (Instagram, Facebook, TikTok, ...) it says how to open SnowPax in Safari or Chrome, with Copy link (and Open in Chrome on Android). A phone held upright shows "Turn your phone sideways" and pauses the game. Computers and tablets are unchanged. `?nogate` skips the guide for the rest of the tab's session (testing, demos).
 - **0.4.1**: older phones. A device that can't show 3D graphics gets a clear message ("This device can't show the 3D snow", with what to try) and a Back to the start button, instead of "Error creating WebGL context". iPhones on iOS 15.0-15.3 and Chrome 85-91 can play: the page adds `.at()`, `findLast()` and `Object.hasOwn()` when the browser lacks them.
 - **0.4.0**: hold a finger down on the sled ride to go faster; the first time each kind of obstacle comes, a hint says what to do (with a badge over it), once per player; the on-screen font is now Baloo 2, which has every Turkish letter (Fredoka had no ş, ğ or İ).
 - **0.3.0**: "Who are you?": students pick their class and name from the English League's class list once on a device (only their grade's classes and their team's names), a "Playing as" pill to change it, and every Ulti win says who earned it; nothing is played without the League's own list, and no names are in the code.
