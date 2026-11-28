@@ -131,6 +131,12 @@
     <button type="button" id="mv-fresh" class="menu-btn">Start fresh · Yeni başla</button>
   </div>
 </section>
+<!-- A translator got past the opt-outs: the game is covered until it is off. src/game/notranslate.js -->
+<section id="translated" class="screen" hidden role="alertdialog" aria-labelledby="tl-h">
+  <div class="card"><div class="tl-ico" aria-hidden="true">🙈</div>
+    <h2 id="tl-h">Translation is on</h2><p>SnowPax is an English game! Turn off translation to keep playing.</p>
+    <p class="tr" lang="tr"><b>Çeviri açık.</b> SnowPax bir İngilizce oyunu! Oynamaya devam etmek için çeviriyi kapatın.</p></div>
+</section>
 <!-- Phones held upright: SnowPax is played sideways. -->
 <div id="rotate" class="screen"><div class="card"><div class="phone" aria-hidden="true">📱</div><p>Turn your phone sideways to play.</p><p lang="tr" class="tr">Oynamak için telefonunuzu yan çevirin.</p></div></div>
 <script>/* Older phones (iOS 15.0-15.3, Chrome 85-91): add .at(), findLast() and Object.hasOwn() when missing. */(function(){function d(o,k,v){if(o&&!o[k])Object.defineProperty(o,k,{value:v,writable:true,configurable:true});}function at(n){n=Math.trunc(n)||0;if(n<0)n+=this.length;return n<0||n>=this.length?undefined:this[n];}function fl(f,t){for(var i=this.length-1;i>=0;i--)if(f.call(t,this[i],i,this))return this[i];}function fli(f,t){for(var i=this.length-1;i>=0;i--)if(f.call(t,this[i],i,this))return i;return -1;}var P=[Array.prototype];try{P.push(Object.getPrototypeOf(Int8Array.prototype));}catch(e){}P.forEach(function(p){d(p,"at",at);d(p,"findLast",fl);d(p,"findLastIndex",fli);});d(String.prototype,"at",at);d(Object,"hasOwn",function(o,k){return Object.prototype.hasOwnProperty.call(o,k);});})();</script>

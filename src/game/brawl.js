@@ -47,6 +47,7 @@ import { createLeague, leagueApi, gradeOfUnit } from '../league.mjs';
 import { leaguePanel, showTeamUlti } from './leagueui.js';
 import { openPicker, needsStudent, savedStudent, studentPillMarkup, studentPillLabel } from './picker.js';
 import { installGate, sideways, offerMove } from './install.js';
+import { guardTranslation } from './notranslate.js';
 
 const $ = s => document.querySelector(s);
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -800,6 +801,7 @@ async function startGame(myTeam, kit, pace) {
 
 // Phones: played sideways, and from the Home Screen. In a phone browser the home-screen guide
 // covers the start screen first (or, on Android, plays full screen without adding).
+guardTranslation(); // no translating the English (index.html opts out; this covers a translator that ignores it)
 sideways();
 installGate({ save });
 offerMove({ save, writeSave });

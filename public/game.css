@@ -12,7 +12,7 @@
 }
 * { box-sizing: border-box; }
 html, body { margin: 0; height: 100%; overflow: hidden; background: #cfe6f7; overscroll-behavior: none; }
-body { touch-action: none; user-select: none; -webkit-user-select: none; }
+body { touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; } /* no selecting text: nothing to copy into a translator */
 #scene { position: fixed; inset: 0; width: 100vw; height: 100vh; display: block; touch-action: none; }
 h1, .play-btn, #banner, .fx-num, #zone-label, #score b { font-weight: 900; letter-spacing: 0.01em; }
 
@@ -106,6 +106,12 @@ h2 { margin: 0 0 8px; }
 #rotate .phone { font-size: 56px; animation: turn 2s ease-in-out infinite; }
 #rotate p { margin: 6px 0 0; font-weight: 800; font-size: 18px; } #rotate .tr { color: var(--muted); font-size: 16px; font-weight: 700; }
 @keyframes turn { 0%, 30% { transform: rotate(0); } 60%, 100% { transform: rotate(-90deg); } }
+
+/* translation on (src/game/notranslate.js): covers everything, the turn-your-phone screen too */
+#translated { z-index: 300; } #translated .card { max-width: 480px; } #translated p { margin: 6px 0; font-weight: 700; } #translated .tr { color: var(--muted); }
+#translated .tl-ico { font-size: 48px; } #translated h2 { font-size: 24px; margin: 0; }
+#tl-canary { position: fixed; left: 0; bottom: 0; width: 1px; height: 1px; overflow: hidden; opacity: 0.01; pointer-events: none; z-index: -1; }
+#tl-canary p { margin: 0; font-size: 1px; }
 
 /* The home-screen guide (phone browsers). Readable upright or sideways. */
 #install { z-index: 190; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); align-items: center; align-content: center; align-content: safe center; gap: 10px 22px; overflow: auto;
