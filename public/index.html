@@ -31,7 +31,7 @@
     <div class="st-tag"><b>Snow day.</b><b class="gold">Take Kasımpaşa back!</b><small>Every right answer is a snowflake for the Snow Shop.</small></div></div>
   <div class="st-panel"><i class="st-cap" aria-hidden="true"></i><div class="st-scroll">
     <div class="st-head"><div><small>Your next snow day</small><h2>Ready for a snowball fight?</h2></div><span class="st-chip" id="st-stars">★ 0 / 3</span></div>
-    <div class="st-sec"><div class="st-lbl"><span>Arena</span><em id="st-ar-open">1 of 3 open</em></div>
+    <div class="st-sec st-ar"><div class="st-lbl"><span>Arena</span><em id="st-ar-open">1 of 3 open</em></div>
       <div class="st-arenas">
         <button type="button" class="st-arena open" id="st-ar1" aria-pressed="true"><span class="ar-art ar-kas"></span><b>Kasımpaşa</b><small>Ready</small></button>
         <button type="button" class="st-arena locked" id="st-ar2" disabled><span class="ar-art ar-ist"></span><b>The Golden Horn</b><small>🔒 Win Kasımpaşa first</small></button>
@@ -114,6 +114,21 @@
       <button type="button" id="fullscreen-btn" class="menu-btn" hidden data-t="fullscreenBtn"></button>
     </div>
     <p class="note" data-t="note"></p>
+    <div id="in-move" class="in-move" hidden><p data-t="moveLead"></p><button type="button" id="move-btn" class="menu-btn" data-t="moveBtn"></button><p id="move-done" class="note" hidden></p></div>
+  </div>
+</section>
+<!-- The iPhone Home Screen app's first start: bring the progress copied in Safari. src/game/install.js offerMove -->
+<section id="move" class="screen" hidden>
+  <div class="card mv-card">
+    <h2>Played in Safari before?</h2>
+    <p class="tr" lang="tr">Daha önce Safari'de oynadınız mı?</p>
+    <p>If you tapped <b>Copy my progress</b> in Safari, paste it here to keep your stars and arenas.</p>
+    <p class="tr" lang="tr">Safari'de <b>İlerlememi kopyala</b>'ya dokunduysanız, yıldızlarınızı ve arenalarınızı korumak için buraya yapıştırın.</p>
+    <button type="button" id="mv-paste" class="play-btn">Paste my progress · Yapıştır</button>
+    <textarea id="mv-code" hidden rows="3" placeholder="Paste here · Buraya yapıştırın" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea>
+    <p id="mv-err" class="note mv-err" hidden></p>
+    <button type="button" id="mv-go" class="play-btn" hidden>Move my progress · Taşı</button>
+    <button type="button" id="mv-fresh" class="menu-btn">Start fresh · Yeni başla</button>
   </div>
 </section>
 <!-- Phones held upright: SnowPax is played sideways. -->

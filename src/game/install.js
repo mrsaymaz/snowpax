@@ -7,7 +7,13 @@
 //   without adding": full screen and locked sideways in the browser (same saved progress).
 // - Inside another app's browser (Instagram, Facebook, TikTok, ...): there is no Add to Home Screen
 //   there, so it says how to open SnowPax in Safari or Chrome, with a Copy link button.
+// - iPhone progress: a Home Screen app on iPhone has its own storage, apart from Safari's. If this
+//   phone has played in Safari, the guide offers Copy my progress (the backup code, src/save.mjs);
+//   the first time the app opens with nothing saved, it offers Paste my progress (offerMove).
+//   (Android's app shares Chrome's storage, so nothing needs moving there.)
 // Computers and tablets are not touched. ?nogate (or sessionStorage snowpax.noGate = '1') skips it.
+
+import { exportCode, importCode } from '../save.mjs';
 
 const ICON = {
   share: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7.5 7.5L12 3l4.5 4.5" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 10H6a1 1 0 00-1 1v9a1 1 0 001 1h12a1 1 0 001-1v-9a1 1 0 00-1-1h-2" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>',
@@ -43,7 +49,10 @@ const TEXT = {
     chromeBtn: 'Open in Chrome',
     copyBtn: 'Copy link',
     copied: 'Copied! Now paste it into Safari or Chrome.',
-    noteIos: 'Use Safari for these steps. The app starts with fresh progress, so add it before you play.',
+    noteIos: 'Use Safari for these steps. No Add to Home Screen? Open this page in Safari first.',
+    moveLead: 'Played here before? The app keeps its own progress. Copy yours, then paste it in the app.',
+    moveBtn: 'Copy my progress',
+    moveCopied: 'Copied! Now add SnowPax, open it and tap Paste my progress.',
     noteAndroid: 'Use Chrome for these steps. Your progress stays on this phone.',
     noteInapp: 'This app’s browser can’t add games to the Home Screen.',
   },
@@ -71,7 +80,10 @@ const TEXT = {
     chromeBtn: "Chrome'da aç",
     copyBtn: 'Bağlantıyı kopyala',
     copied: "Kopyalandı! Şimdi Safari'ye ya da Chrome'a yapıştırın.",
-    noteIos: 'Bu adımlar için Safari kullanın. Uygulama yeni bir ilerlemeyle başlar, bu yüzden oynamadan önce ekleyin.',
+    noteIos: "Bu adımlar için Safari kullanın. Ana Ekrana Ekle yok mu? Önce bu sayfayı Safari'de açın.",
+    moveLead: 'Daha önce burada oynadınız mı? Uygulama kendi ilerlemesini tutar. İlerlemenizi kopyalayın, sonra uygulamaya yapıştırın.',
+    moveBtn: 'İlerlememi kopyala',
+    moveCopied: "Kopyalandı! Şimdi SnowPax'ı ekleyin, açın ve İlerlememi yapıştır'a dokunun.",
     noteAndroid: 'Bu adımlar için Chrome kullanın. İlerlemeniz bu telefonda kalır.',
     noteInapp: 'Bu uygulamanın tarayıcısı oyunları Ana Ekrana ekleyemez.',
   },
@@ -92,6 +104,13 @@ const store = {
   set(k, v) { try { localStorage.setItem(k, v); } catch { /* private mode */ } },
 };
 const pauseGame = () => globalThis.__snowpax?.pause?.();
+const played = save => !!(save && (Object.keys(save.units || {}).length || save.student || save.team));
+async function copyText(text) {
+  try { await navigator.clipboard.writeText(text); return true; } catch {
+    const f = document.createElement('textarea'); f.value = text; f.setAttribute('readonly', ''); f.style.cssText = 'position:fixed;opacity:0'; document.body.append(f); f.select();
+    let ok = false; try { ok = document.execCommand('copy'); } catch { /* no clipboard */ } f.remove(); return ok;
+  }
+}
 
 let deferred = null; // Android's install prompt, kept until the student taps Add SnowPax
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferred = e; document.getElementById('install-btn')?.removeAttribute('hidden'); });
@@ -107,7 +126,7 @@ export function sideways() {
 }
 
 // Shows the guide when needed. Returns true if it is shown (the game then waits behind it).
-export function installGate() {
+export function installGate({ save } = {}) {
   let skip = new URLSearchParams(location.search).has('nogate');
   try { if (skip) sessionStorage.setItem('snowpax.noGate', '1'); skip ||= sessionStorage.getItem('snowpax.noGate') === '1'; } catch { /* storage blocked */ }
   if (skip || !isPhone() || standalone()) return false;
@@ -146,17 +165,38 @@ export function installGate() {
   chromeBtn.hidden = mode !== 'inapp' || !isAndroid();
   chromeBtn.onclick = () => { location.href = `intent://${url.replace(/^https?:\/\//, '')}#Intent;scheme=${location.protocol.replace(':', '')};package=com.android.chrome;S.browser_fallback_url=${encodeURIComponent(url)};end`; };
   copyBtn.hidden = mode !== 'inapp';
-  copyBtn.onclick = async () => {
-    let ok = false;
-    try { await navigator.clipboard.writeText(url); ok = true; } catch {
-      const f = document.createElement('textarea'); f.value = url; f.setAttribute('readonly', ''); f.style.cssText = 'position:fixed;opacity:0'; document.body.append(f); f.select();
-      try { ok = document.execCommand('copy'); } catch { /* no clipboard */ } f.remove();
-    }
-    $('in-copied').textContent = ok ? TEXT[lang].copied : url; $('in-copied').hidden = false;
-  };
+  copyBtn.onclick = async () => { const ok = await copyText(url); $('in-copied').textContent = ok ? TEXT[lang].copied : url; $('in-copied').hidden = false; };
+
+  // iPhone: take the progress made in Safari into the app (it has its own storage)
+  $('in-move').hidden = mode !== 'ios' || !played(save);
+  $('move-btn').onclick = async () => { const ok = await copyText(exportCode(save)); $('move-done').hidden = !ok; if (ok) $('move-done').textContent = TEXT[lang].moveCopied; };
 
   const open = () => { paint(); el.hidden = false; document.body.classList.add('installing'); };
   const close = () => { el.hidden = true; document.body.classList.remove('installing'); };
   open();
   return true;
+}
+
+// The iPhone app's first start with nothing saved: bring the progress copied in Safari (the guide's
+// Copy my progress). Paste reads the clipboard (the iPhone asks first); if it can't, a box to paste
+// into. Start fresh (or any progress made here) and it never asks again.
+export function offerMove({ save, writeSave }) {
+  const iosApp = navigator.standalone === true || (isIOS() && standalone());
+  if (!iosApp || played(save) || store.get('snowpax.moveAsked')) return;
+  const el = document.getElementById('move'), $ = id => document.getElementById(id), box = $('mv-code'), err = $('mv-err');
+  const done = () => { store.set('snowpax.moveAsked', '1'); el.hidden = true; };
+  const ask = () => { box.hidden = false; $('mv-go').hidden = false; box.focus(); };
+  const take = text => {
+    const r = importCode(text);
+    if (!r.ok) { err.textContent = r.error; err.hidden = false; ask(); return; }
+    writeSave(r.save); done(); location.reload();
+  };
+  $('mv-paste').onclick = async () => {
+    let text = '';
+    try { text = await navigator.clipboard.readText(); } catch { /* not allowed: paste by hand */ }
+    if (text) take(text); else ask();
+  };
+  $('mv-go').onclick = () => take(box.value);
+  $('mv-fresh').onclick = done;
+  el.hidden = false;
 }

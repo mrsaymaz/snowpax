@@ -129,6 +129,10 @@ h2 { margin: 0 0 8px; }
 .in-actions .menu-btn { min-height: 44px; }
 #in-copied { text-align: center; word-break: break-all; font-weight: 700; }
 .in-card > .note { text-align: center; }
+.in-move { margin-top: 10px; padding-top: 10px; border-top: 2px dashed #c9d4e2; text-align: center; } .in-move p { margin: 0 0 6px; font-size: 14px; font-weight: 700; } .in-move .menu-btn { margin-top: 0; } .in-move[hidden], .in-move [hidden] { display: none; }
+#move { z-index: 185; touch-action: pan-y; } .mv-card { max-width: 520px; } .mv-card h2 { margin-bottom: 0; } .mv-card p { margin: 4px 0; } .mv-card .tr { color: var(--muted); font-size: 14px; }
+.mv-card textarea { display: block; width: 100%; margin-top: 8px; padding: 8px; border: 3px solid var(--ink); border-radius: 12px; font: 14px ui-monospace, monospace; resize: none; user-select: text; -webkit-user-select: text; touch-action: auto; }
+.mv-card [hidden] { display: none !important; } .mv-card .play-btn { font-size: 20px; font-weight: 900; } .mv-err { color: #c0392b; font-weight: 700; }
 @media (orientation: portrait) { #install { grid-template-columns: minmax(0, 1fr); align-content: start; padding-top: calc(58px + env(safe-area-inset-top)); } .in-brand img { max-width: 300px; } }
 @media (orientation: landscape) { .in-lang { right: auto; left: max(10px, env(safe-area-inset-left)); } }
 @media (orientation: landscape) and (max-height: 420px) { .in-card { padding: 10px 14px; } #in-steps .ico { width: 24px; height: 24px; } #in-steps .ico svg { width: 17px; height: 17px; } #in-steps li::before { width: 24px; height: 24px; font-size: 13px; } .in-actions { gap: 6px; margin-top: 8px; } .in-actions .play-btn { min-height: 42px; font-size: 18px; } .in-actions .menu-btn { min-height: 40px; } .in-card > .note { margin-top: 6px; } .in-card h2 { font-size: 18px; margin-bottom: 6px; } #in-steps { gap: 6px; } #in-steps li { font-size: 14px; } .in-lead { font-size: 13px; } }
@@ -1094,3 +1098,27 @@ button, a, label, [role="button"], [data-wp] { touch-action: manipulation; }
 .card, .tc-body, .sm-card, .rs-card, .start2 .st-scroll, .lesson-sheet .ls-list, .league-sheet .lg-card,
 .who-sheet .wp-card-wrap, .who-sheet .wp-names { touch-action: pan-x pan-y; }
 input, textarea, select { font-size: max(16px, 1em); }
+
+/* ---------- phones held sideways (the only way phones play now): the start panel gets the width ----------
+   Every choice shows in full: two columns (arena | you are a, team | lesson and pace), clear of the
+   notch and the home bar (safe areas, wide on an iPhone added to the Home Screen). The logo takes a
+   narrow column on the right when there is room; on a small phone the panel takes the whole screen
+   and leaves a strip on the right for the sound button. */
+@media (orientation: landscape) and (max-height: 520px) {
+  #start.start2 { grid-template-columns: minmax(0, 1fr) min(27vw, 270px); grid-template-rows: 1fr; grid-template-areas: 'panel hero'; }
+  .start2 .st-panel { align-self: center; margin: max(6px, env(safe-area-inset-top)) 0 max(6px, env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-left)); max-height: calc(100dvh - max(6px, env(safe-area-inset-top)) - max(6px, env(safe-area-inset-bottom)) - 6px); padding: 10px 12px 8px; }
+  .start2 .st-hero { padding: 56px max(10px, env(safe-area-inset-right)) 10px 10px; }
+  .start2 .st-scroll { column-gap: 12px; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: 'head head' 'arena arena' 'team team' 'who lp'; }
+  .start2 .st-ar { grid-area: arena; } .start2 .st-arenas { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .start2 .st-lp { align-self: end; }
+  .start2 .st-team .st-lbl { gap: 6px; align-items: center; } .start2 .st-team .st-lbl > span { flex: none; }
+  .start2 .st-arena b { -webkit-line-clamp: 1; font-size: 12px; }
+  .start2 .st-arena { height: 46px; } .start2 .ar-art { height: 100%; border-bottom: 0; }
+  .start2 .st-lp .lesson-card b { font-size: 14px; }
+}
+@media (orientation: landscape) and (max-height: 520px) and (max-width: 799px) {
+  #start.start2 { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'panel'; }
+  .start2 .st-hero { display: none; }
+  .start2 .st-panel { margin-right: calc(max(8px, env(safe-area-inset-right)) + 54px); }
+  .start2 .st-top { right: max(0px, env(safe-area-inset-right)); }
+}
