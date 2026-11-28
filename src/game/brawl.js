@@ -48,6 +48,7 @@ import { leaguePanel, showTeamUlti } from './leagueui.js';
 import { openPicker, needsStudent, savedStudent, studentPillMarkup, studentPillLabel } from './picker.js';
 
 const $ = s => document.querySelector(s);
+globalThis.FairPlay?.install({ game: 'SnowPax' });   // named from the start screen; the match adds its pause and task checks
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const params = new URLSearchParams(location.search);
 const save = loadSave();
@@ -551,6 +552,8 @@ async function startGame(myTeam, kit, pace) {
   $('#sound').textContent = `Sound: ${save.settings.sound ? 'on' : 'off'}`; setSound(save.settings.sound);
   $('#restart').onclick = () => location.reload();
   document.addEventListener('visibilitychange', () => { if (document.hidden) pause(true); });
+  // Fair play: no first-try credit for a task looked up elsewhere, and a translated page pauses the game.
+  globalThis.FairPlay?.install({ game: 'SnowPax', inPlay: () => !!(flow?.card?.open_ && flow.card.step), pause: () => pause(true) });
 
   // round flow: countdown, then play; capturing the zone celebrates and resets it
   const pose = params.has('pose');

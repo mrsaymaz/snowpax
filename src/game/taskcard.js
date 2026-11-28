@@ -78,7 +78,7 @@ export class TaskCard {
   // outpost each banner belongs to)
   show(step, { theme = this.theme } = {}) {
     this.endScene();
-    this.step = step; this.busy = false; this.timeUp = null;
+    this.step = step; this.stepNo = (this.stepNo || 0) + 1; this.busy = false; this.timeUp = null;
     const body = this.$('.tc-body'); body.innerHTML = ''; body.className = 'tc-body k-' + step.kind;
     this.$('.tc-note').textContent = '';
     if (step.kind === 'order-pair') { this.showPair(step, theme); return; }
@@ -127,7 +127,9 @@ export class TaskCard {
     };
     run();
   }
-  item(id, ok) { this.onItem?.({ itemId: id, correctFirstTry: ok }); if (this.inWorld) this.world.reward(ok); }
+  // Fair play (fair-play.js): items of a task step that was on screen while the player left the game, or while the
+  // page was translated, can still be answered right, but not first try.
+  item(id, ok) { if (ok && globalThis.FairPlay?.taint('step' + this.stepNo)) ok = false; this.onItem?.({ itemId: id, correctFirstTry: ok }); if (this.inWorld) this.world.reward(ok); }
   async finish(delay = 0) { this.busy = true; this.timeTotal = 0; this.$('.tc-timer').hidden = true; if (delay) await wait(delay); if (this.step) { this.step = null; this.onStepDone?.(); } }
   reveal(text, tr = null) { const html = `✓ ${esc(text)}${tr ? ` <span class="tr">${esc(tr)}</span>` : ''}`; this.$('.tc-note').innerHTML = html; if (this.inWorld) this.world.session?.say(html); }
 }
