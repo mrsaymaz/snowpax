@@ -109,11 +109,11 @@ test('settings: SnowPax switched off or missing in the League shows no numbers; 
 });
 
 test('the win rule: a stage won with real English; never a lost run or one without a team', () => {
-  const W = o => L.ultiWinStatus({ won: true, pace: 'relaxed', firstTry: 9, total: 15, stars: 1, team: 'slytherin', ...o });
-  assert.equal(W({}), 'qualified', 'Relaxed: 60% right first time (9 of 15)');
-  assert.equal(W({ firstTry: 8 }), 'accuracy', 'Relaxed below 60%');
-  assert.equal(W({ pace: 'challenge', stars: 2 }), 'qualified', 'Challenge: 2 stars');
-  assert.equal(W({ pace: 'challenge', stars: 1, firstTry: 10 }), 'accuracy', 'Challenge needs the stars, not only 60%');
+  const W = o => L.ultiWinStatus({ won: true, pace: 'relaxed', firstTry: 11, total: 20, team: 'slytherin', ...o });
+  assert.equal(W({}), 'qualified', 'Relaxed: 55% right first time (11 of 20)');
+  assert.equal(W({ firstTry: 10 }), 'accuracy', 'Relaxed below 55%');
+  assert.equal(W({ pace: 'challenge', firstTry: 13 }), 'qualified', 'Challenge: 65% (13 of 20)');
+  assert.equal(W({ pace: 'challenge', firstTry: 12 }), 'accuracy', 'Challenge below 65%');
   assert.equal(W({ won: false }), 'none'); assert.equal(W({ team: null }), 'none'); assert.equal(W({ team: 'wordramp' }), 'none');
 });
 

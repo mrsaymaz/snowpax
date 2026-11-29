@@ -170,14 +170,15 @@ export function createLeague({ api = LEAGUE_URL, storage = globalThis.localStora
 }
 
 // ---------- which wins SnowPax claims ----------
-// A stage won (its outpost held after the Final Showdown) with real English: on Relaxed at least 60%
-// of its tasks right first time, on Challenge 2 or more stars (70%+). A run lost to zero lives, an
-// abandoned run or one without a team is never claimed.
-export const ULTI_MIN_RELAXED = 0.6, ULTI_MIN_STARS = 2;
-export function ultiWinStatus({ won, pace, firstTry, total, stars, team }) {
+// A stage won (its outpost held after the Final Showdown) with real English: at least 55% of its tasks
+// right first time on Relaxed, at least 65% on Challenge (the same rule in all of Mr. Saymaz's games).
+// A run lost to zero lives, an abandoned run or one without a team is never claimed.
+export const ULTI_MIN_RELAXED = 0.55, ULTI_MIN_CHALLENGE = 0.65;
+export const ultiNeed = pace => (pace === 'challenge' ? ULTI_MIN_CHALLENGE : ULTI_MIN_RELAXED);
+export function ultiWinStatus({ won, pace, firstTry, total, team }) {
   if (!won || !LEAGUE_TEAMS.includes(team)) return 'none';
   const acc = total ? firstTry / total : 0;
-  return (pace === 'challenge' ? stars >= ULTI_MIN_STARS : acc >= ULTI_MIN_RELAXED - 1e-9) ? 'qualified' : 'accuracy';
+  return acc >= ultiNeed(pace) - 1e-9 ? 'qualified' : 'accuracy';
 }
 // what the student reads after a claim (plain English for Grades 5–8)
 export function ultiMessage(result, grade, teamName) {

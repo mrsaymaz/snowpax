@@ -5,7 +5,7 @@
 // never does); with none left the stage starts again (English answers already given still count).
 // See stages.mjs for the stage, fights.mjs for the plan and waves.mjs for the waves.
 import { CONFIG } from '../config.js';
-import { newRunId, gradeOfUnit, ultiWinStatus, ultiMessage } from '../league.mjs';
+import { newRunId, gradeOfUnit, ultiWinStatus, ultiMessage, ultiNeed } from '../league.mjs';
 import { STAGES, stageById, Lives, stageState, isUnlocked, nextStage, finishStage, totalStars, UNLOCK, PLACE_OF, PLACE_ID } from './stages.mjs';
 import { FAMILIES } from '../tasks/subtasks.mjs';
 import { WAVES, RIVAL_INFO, minionList, stageWall, setWall, entryPoints } from './waves.mjs';
@@ -485,7 +485,7 @@ export class StageRunner {
     const status = ultiWinStatus({ won: true, pace: this.pace, firstTry: stats.firstTry, total: stats.total, stars, team: this.team });
     if (status === 'none') return { html: '' };
     if (status === 'accuracy') {
-      const why = this.pace === 'challenge' ? 'Ulti points need 2 stars on Challenge pace.' : `Ulti points need ${Math.round(0.6 * 100)}% right first time (you got ${Math.round((stats.total ? stats.firstTry / stats.total : 0) * 100)}%).`;
+      const why = `Ulti points${this.pace === 'challenge' ? ' on Challenge' : ''} need ${Math.round(ultiNeed(this.pace) * 100)}% right first time (you got ${Math.round((stats.total ? stats.firstTry / stats.total : 0) * 100)}%).`;
       L.forget(runId); return { html: `<p class="rs-ulti">${why} Try again for your team!</p>` };
     }
     this.claimedRun = runId;

@@ -15,11 +15,13 @@ the Snow Shop.
 
 - **A stage won**: its outpost held after the Final Showdown (Kasımpaşa, The Golden Horn or
   Downtown), with real English in that stage:
-  - **Relaxed: at least 60%** of the stage's tasks right first time.
-  - **Challenge: 2 or more stars**, which means at least 70% right first time.
+  - **Relaxed: at least 55%** of the stage's tasks right first time.
+  - **Challenge: at least 65%** right first time.
+  - The same rule as in all of Mr. Saymaz's games. Answers looked up elsewhere (the player left the
+    game while the task was on screen, or the page was translated) are not right first time.
 - Never claimed: a run lost to zero lives (the next try is a new run with a new ticket), an
   abandoned run, a stage without a team. A win below the rule says why on the results card, in one
-  line ("Ulti points need 60% right first time (you got 52%). Try again for your team!").
+  line ("Ulti points need 55% right first time (you got 52%). Try again for your team!").
 - Replays of a stage won before count again (the League's daily limits decide how many).
 - Stars, snowflakes, boosts and arena unlocks are separate from Ulti points, saved in the browser as
   before.
@@ -111,7 +113,7 @@ snowpax: { points: { relaxed: [6, 8, 10], challenge: [9, 11, 13] }, deviceDailyW
   English, the strike-back and the Final Showdown: about 10 minutes, 7–13 by the game's own time
   check), about twice a Wordramp race (2/4/6, 5/7/9), so the values sit a little above Wordramp's;
   later arenas ask for more English (the 80% unlock rule) and are worth more; Challenge (a timer and
-  2 stars needed) is worth 3 more on each arena.
+  65% needed) is worth 3 more on each arena.
 - **deviceDailyWins: 4**: four stage wins a day count on one device, about 40 minutes of play.
 - **minSeconds: 240**: see "The shortest honest win" below.
 - **How long Ulti last** is the League's `hours` setting (the panel reads it from the League).

@@ -3,7 +3,7 @@
 // pools with their strength in the Battle Arena and the rules, built only from the League's settings.
 import { CONFIG } from '../config.js';
 import { emblemSVG } from '../emblems.js';
-import { strengthLabel, hoursLabel, LEAGUE_TEAMS, ULTI_MIN_RELAXED, ULTI_MIN_STARS } from '../league.mjs';
+import { strengthLabel, hoursLabel, LEAGUE_TEAMS, ULTI_MIN_RELAXED, ULTI_MIN_CHALLENGE } from '../league.mjs';
 import { STAGES } from './stages.mjs';
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -30,7 +30,7 @@ export function rulesHtml(snap) {
   const small = [];
   if (Number.isFinite(g.deviceDailyWins)) small.push(`Your first ${g.deviceDailyWins} win${g.deviceDailyWins === 1 ? '' : 's'} each day count on this device.`);
   small.push(`Points last ${hoursLabel(snap.hours)}.`);
-  small.push(`A win counts when you take the stage with ${Math.round(ULTI_MIN_RELAXED * 100)}% of tasks right first time on Relaxed, or ${ULTI_MIN_STARS} stars on Challenge.`);
+  small.push(`A win counts when you take the stage with ${Math.round(ULTI_MIN_RELAXED * 100)}% of tasks right first time on Relaxed, or ${Math.round(ULTI_MIN_CHALLENGE * 100)}% on Challenge.`);
   out.push(`<p class="lg-small">${small.join(' ')}</p>`);
   return out.join('');
 }
