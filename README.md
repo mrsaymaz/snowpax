@@ -2,7 +2,7 @@
 
 SnowPax is a free English-practice snowball game by Mr. Saymaz for Grades 5–8 (CEFR A1–A2+). Static web game, deployed on Vercel. No ads, no accounts, no data collection.
 
-**Version 0.4.2.** Three arenas (Kasımpaşa, The Golden Horn, Downtown), each a stage: a sled ride in, an outpost taken with English and snowball fights, a Final Showdown. Stages won with good English add **Ulti points** to the student's team in Mr. Saymaz's English League (see `docs/ENGLISH-LEAGUE.md`).
+**Version 0.4.3.** Three arenas (Kasımpaşa, The Golden Horn, Downtown), each a stage: a sled ride in, an outpost taken with English and snowball fights, a Final Showdown. Stages won with good English add **Ulti points** to the student's team in Mr. Saymaz's English League (see `docs/ENGLISH-LEAGUE.md`).
 
 ## Commands
 
@@ -41,10 +41,11 @@ docs/                    proposals waiting for Mr. Saymaz's decisions
 
 ## English League (Ulti points)
 
-Ulti points are not spent in the game: they live only in the English League. A stage won with 60% of its tasks right first time (Relaxed) or 2+ stars (Challenge) is claimed; the League decides the points. `public/config.js` holds the League address; set `ultiApi: ''` for a practice-only copy with no requests. The line to add to the League's Apps Script and everything the game sends are in `docs/ENGLISH-LEAGUE.md`.
+Ulti points are not spent in the game: they live only in the English League. A stage won with 55% of its tasks right first time (Relaxed) or 65% (Challenge) is claimed; the League decides the points. `public/config.js` holds the League address; set `ultiApi: ''` for a practice-only copy with no requests. The line to add to the League's Apps Script and everything the game sends are in `docs/ENGLISH-LEAGUE.md`.
 
 ## Release notes
 
+- **0.4.3**: one Ulti rule for all of Mr. Saymaz's games: a won stage sends Ulti with 55% of its tasks right first time on Relaxed (was 60%) or 65% on Challenge (was 2 stars, which meant 70%).
 - **0.4.2**: fair play. Text can't be selected, copied or opened in a long-press or right-click menu, so it can't be sent to a translator. If a translator changes the page anyway, a lock screen in English and Turkish covers the game and pauses it until the original English is back. Items of a task that was on screen while the student left the game for 2 s or more (another app, such as a translator), or while the page was translated, can still be answered but are not right first time, so they don't count toward Ulti points.
 - **0.4.1**: older phones. A device that can't show 3D graphics gets a clear message ("This device can't show the 3D snow", with what to try) and a Back to the start button, instead of "Error creating WebGL context". iPhones on iOS 15.0-15.3 and Chrome 85-91 can play: the page adds `.at()`, `findLast()` and `Object.hasOwn()` when the browser lacks them.
 - **0.4.0**: hold a finger down on the sled ride to go faster; the first time each kind of obstacle comes, a hint says what to do (with a badge over it), once per player; the on-screen font is now Baloo 2, which has every Turkish letter (Fredoka had no ş, ğ or İ).
